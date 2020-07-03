@@ -29,3 +29,8 @@ As is shown in the figure above, the approach has two major parts: a *training s
 
 Historically, correlation filters have been implemented using optical correlators based on the 4f configuration, a JTC configuration or a Vander Lugt 4f configuration. The essential principle is the capacity of lenses to compute the Fourier Transform of a diffraction pattern in its back focal plane. Usually, the optical set up is complemented with optoelectronical devices capable of storing several correlation filters for biometric recognition, which when located at the Fourier plane, are correlated with a query image using a second lens.
 
+<p align="center">
+  <img src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/VCLsetup.png">
+</p>
+
+Above figure taken from **New Perspectives in face Correlation Research: A Tutorial**, from *Wang et. al.*
