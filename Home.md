@@ -33,4 +33,4 @@ Historically, correlation filters have been implemented using optical correlator
   <img src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/VCLsetup.png">
 </p>
 
-Above figure taken from **New Perspectives in face Correlation Research: A Tutorial**, from *Wang et. al.*
+Above figure taken from **New Perspectives in face Correlation Research: A Tutorial**, from *Wang et. al.* The first application of a correlation filter was a *Matched Filter*, which consisted in the Fourier Spectrum of a single training image. However, this filter is quite sensitive to small distortions of the biometric feature of interest. In 1980, the linear filters began to appear with the *Equal Correlation Peak Synthetic Discriminant Function* (ECPSDF) filter. The **linear filters** are a linear superposition of a set of training images with carefully chosen coefficients that improve the recognition rate performance. 
