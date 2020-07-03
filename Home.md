@@ -24,3 +24,8 @@ The basic approach of correlation techniques is the following:
 ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/demoAlgorithm.png)
 
 As is shown in the figure above, the approach has two major parts: a *training stage*, in which a carefully designed template is built using an appropriate set of training images, and a *recognition stage* in which a decision is made based on the correlation output. Concerning the training stage, the present application is concerned with **linear filters**, which are those that build the template using a linear combination of the training images. Furthermore, the biometric of interest is the facial area of a subject, forbidding rotations of any type whatsoever, but allowing arbitrary variations of the facial expression. In terms of the recognition stage, the correlation computation is straightforward. The decision algorithm is based on the PSR metric, using a ROC curve analysis.
+
+## Previous work
+
+Historically, correlation filters have been implemented using optical correlators based on the 4f configuration, a JTC configuration or a Vander Lugt 4f configuration. The essential principle is the capacity of lenses to compute the Fourier Transform of a diffraction pattern in its back focal plane. Usually, the optical set up is complemented with optoelectronical devices capable of storing several correlation filters for biometric recognition, which when located at the Fourier plane, are correlated with a query image using a second lens.
+
