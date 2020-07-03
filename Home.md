@@ -4,7 +4,13 @@ This project aims at studying correlation techniques for facial recognition. We 
 
 ## Objectives of the project
 
-The main objective of the project is to perform subject identification using correlation techniques. In this project we aim at exploring two techniques: MACE filtering and Composite Filtering. Those techniques are based on a simple principle. A database of images is acquired, and a filter is devised in the image frequency domain so that matching is performed via correlation.
+The main objective of the project is to design and implement a correlation-based static facial verification algorithm. That is, an algorithm that automates the recognition of a person using his or her face, with an accuracy higher than 80%. In order to achieve that goal, the following specific objectives were set:
+
+* Determine an image database acquisition protocol that allows synthesis of a robust linear filter in terms of intensity and noise in the image.
+* Develop an image acquisition routine that automates this part of the process.
+* Implement a robust algorithm for filter design and synthesis, both for MACE and HBCOM filters.
+* Implement normalization metrics that allow for correlation peak characterization and a confidence of 80% in facial verification.
+
 ## Fundamentals of Correlation Techniques
 
 The basic approach of correlation techniques is the following:
@@ -16,3 +22,5 @@ The basic approach of correlation techniques is the following:
 1. The intensity pattern in the correlation plane is used to perform a decision concerning the recognition of the biometric of interest. If the pattern presents a sharp enough peak, the test image is said to correspond to the **true class**. This means that the biometric is likely to be found in the test image and the peak location is an indicator of the location of the biometric in the image plane. On the other hand, if the plane does not present a visible peak, the biometric is likely to be missing in the test image, and it is said to belong to the **false class**. This decision process is known as *biometric matching*.
 
 ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/Diagrama%20en%20blanco.png)
+
+As is shown in the figure above, the approach has two major parts: a *training stage*, in which a carefully designed template is built using an appropriate set of training images, and a *recognition stage* in which a decision is made based on the correlation output. Concerning the training stage, the present application is concerned with **linear filters**, which are those that build the template using a linear combination of the training images. Furthermore, the biometric of interest is the facial area of a subject, forbidding rotations of any type whatsoever, but allowing arbitrary variations of the facial expression. In terms of the recognition stage, the correlation computation is straightforward. The decision algorithm is based on the PSR metric, using a ROC curve analysis.
