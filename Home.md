@@ -1,6 +1,6 @@
 # Welcome to the Correlation-Techniques-for-Face-Recognition wiki!
 
-This project aims at studying correlation techniques for facial recognition. We explore some commonly used filters for pattern recognition using convolution and image processing techniques in order to perform subject identification. In addition, we would like to use IR imaging in order to mesure temperature of a subject.
+This project aims at studying correlation techniques for facial recognition. We explore the capabilities of correlation techniques as a non-segmentation alternative for biometric recgnition.
 
 ## Objectives of the project
 
