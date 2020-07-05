@@ -1,67 +1,36 @@
-## VANDER LUGT CORRELATOR-FIRST TRIALS
-The development of the project starts by the creation and implementation of basic codes on MATLAB,  which are based mainly on the Vander Lugt's correlator architecture. Thus, a first trial is made by using a target image and a single reference. The images are read thanks to MATLAB's image processing toolbox, transforming them into three-dimensional matrices, followed by a resize of the target with the function resize3,so that oprations withi matrices can be performed. Secondly, a conversion to grayscale is done by the usage of the function rgb2gray, which is represented by a two-dimensional matrix. Next, the Fourier transform is calculated for each image with the function fft2, then a filter created apart is applied to the target's FT and finally the correlation is obtained as the inverse FT of this last product. In addition, the correlation is ploted, but first the original result is shifted and scaled with a log function only for visualization purposes. For this first trial, a Classical Match filter and a Pahse only filter are used, where in terms of sharpnes the latter proves to give better results than the first one.
+# Optical Correlators
+As mentioned before, the basics behind the optical correlation techniques studied in this project are correlators based on a "4f" setup, a comparison between test and reference images and peak detection on correlation plane. Thus, there are two main architectures used for correlators known as the Joint Transform Correlator or JTC and the Vander Lugt Correlator or VLC.
+
+## JOINT TRANSFORM CORRELATOR
+
+First introduced by Weaver and Goodman around 1966 [3], where they set the basis
+and conditions for implementing optical methods to obtain, and display on a plane, the correlation between a target image and a reference sample (Stracted from a stablish database). Later on, the JTC architecture was improved and obtimized by means of the "4f" setup and the binarization of the spectrum by making use of a SLM modulator, which can be enhaced even more by intruducing a non-linearity in the furier plane, which is located in the middle of the two lenses at their focal planes.[1]
+
+The main characteristic of the JTC set up is that both the target and the reference image are located at certain distance from each other on the input plane, thus, the correlation function shows three main peaks representing the self-correlation of each sample for the central one and the cross-correlation for the outer peaks. Therefore, the montage and  diagram of how the correlator works, is shown below.
+
+![fig1](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/JTC_MONTAGE_(ALFALUS_ARTICLE).png) 
+*Fig1. Image taken from [1]*
+
+Subsequently, the ideal result on the correlation plane is to get sharp and bright peaks with no noise, which is attempted by application of the non-linearity on the Fourier plane, employing certain types of SLM modulators or other techniques. Altough some of these various settings contribute to have better discrimination on the result, they can suffer from major drawbacks.
+As an example of one of these issues, consider a non-linear joint transform correlator (JTC-NL) where two SLM modulators are put into use, one of them placed at the input plane to lay out both images at the time, the other modulator is located at the Fourier plane to read the joint spectrum. The inconvinient that arises for this setup, is realated to resolution dependence on the modulators quality and on the other hand, the lenses to be used also require some restrictions [1].   
+
+As a final note on the JTC architecture, is worth mentioning that there are some applications for the correlator on the facial recognition field, with different variations of the architecture. However, the main focus of the project will be on the VLC correlator which is described bellow.     
+
+## VANDER LUGT CORRELATOR
+Just as the JTC, the Vander Lugt Correlator is based on a "4f" setup and uses the spectrum of target and reference images to obtain a result in a corralation plane that dictates how similar they are. Nevertheless, the VLC settings and performance features still differ drasticly from the JTC, mainly because in the former the input plane only contains the target image.
+
+Perhaps the most important characteristic of the VLC architecture is the usage of correlation filters, which are usually constructed from a group of reference images and are meant to be applied to the test image spectrum. Afterwards, a second Fourier transform is computed and finally the result appears in the correlation plane as a single peak, which ideally, when the images coincide, must be sharp, brigth and as centered as possible. For the physical montage, the idea is to use a linearly polarized parallel beam as a light source to illumine the input plane, after which the test image FT is performed thanks to a lens, next the chosen filter is applied employing a SLM modulator on the Fourier plane. Finally a second lens performs yet another FT and the resulting correlation plane is to be displayed on a CCD camera [1]. The basics of the VLC montage settings and a diagram of how it works are presented bellow.
+
+![fig2](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/VLC_MONTAGE_(ALFALUS_ARTICLE).png)   
+*Fig2. Image taken from [1]*
+
+As was mentioned before, the correlation filters play a huge role when it comes to the VLC architecture, therefore is necessary to construct an appropiate filter to obtain the most favourable result possible.
 
 
- Target and Reference | CM filter Correlation result |  PO filter Correlation result
-:-------------------------:|:-------------------------:|:-------------------------:
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCtrial1_Input.png)  |  ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCtrial1_Corr_CMfilter.png) | ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCtrial1_Corr_POfilter.png)
 
-A second trial is made following the same idea as before, however this time the code is implemented for a reference set of six images, which are all adjusted to have equal sizes during the reading step in order to avoid computation errors with their respective matrices. As a new feauture, in this example a linear combination composite filter with arbitrary coeficients is introduced and gives really good results despite not using a formal criteria to select the coeficients. Just as mentioned above, in order to have  a proper visualization of the correlation peak, it is necessary to shift and scale the original correlation result. 
-
- Target and References | COM filter Correlation result 
-:-------------------------:|:-------------------------:
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCtrial2_Input.png)  |  ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCtrial2_Corr_COMfilter.png)
-
-Now, for the third trial, a peak to correlation energy criteria is applied to calculate the optimal coeficients, also, a modified version of the composite filter is implemented. This modification is done by a binarization of the previous filter, which is achieved with the application of a sign function to the composite filter's real part.
-Now, the process of finding the optimal coefients, using a PCE criteria, is executed (after reading the images) as follows:
-
-- The FT of each reference and the target are calculated as well as the "partial correlations", then the maximum value of each matrix is used to construct a vector whose components are the squared norm of those maxima, that is, the "Energy of each peak".
-- Separately, all the elements of the matrix |FT^-1{TR}|^2 are added, where R is the sum  of the references FT and T is the FT of the target, this would give the "Energy of the correlation plane" and with these two results, the PCE of each peak can be found. Therefore, the coefficients that make up the filter can be computed.
-
-Once the coeficients are calculated, the rest of the implementation is done as before, that is, constructing the new binarized filter, using it on the target and finally obtaining the correlation, thanks to a inverse fourier transform, which is ploted to properly analize the resulsts. As a last commentary, is fair to say that in this case  there is no need for a scalation of the correlation plane since the figure's size does not require it.
-
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCtrial3_Corr_BCOMfilter.png)
-
-***
-## VLC-FACE RECOGNITION (METHOD 1)
-Now, based on the trials done before for a MATLAB simulated VLC correlator, the next step is to apply those techniques as a face recognition program, and more specifically as a face verification tool. Therefore, the main objective of the implementation is to use the program to verify the identity of a particular person, which is done by comparing the subject's face with an image database and telling whether there's a match or not. Consequently, and just as before, the impementation is executed in different trials or stages, also the main structure for each code is conserved as well as the ploting methods.
-For the first trial, the code uses once again a target an a single reference image, both corresponing to the same person and by applying the classical match and phase only filters the results gives again a better performance for the second filter. Keep in mind, that this first stage is only to prove MATLAB's effectiveness for correlation operations and to verify if the main idea for the code's structure is correct, since both images are the same a correlation peak is clearly expected.
-
- Target and Reference | CM filter Correlation result |  PO filter Correlation result
-:-------------------------:|:-------------------------:|:-------------------------:
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface_Input.png)  |  ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface_Corr_CMfilter.png) | ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface_Corr_POfilter.png)
-
-To carry out the second trial, the sample of references is expanded to ten images and once more, after doing the proper resizes, a linear combination composite filter with arbitrary coefficients is put into practice. However, this time the lack of rigor when choosing the linear combination weights proves to have a negative impact in the result, which can be seen in the correation plane as an irregular shaped surface with no correlation peak whatsoever. 
-In the third trial, the usage of the PCE criteria to find the constanst in the linear combination filter is needed. Hence, a binarized composite filter is construted just as described before for a ten reference set, the filter is applyied to the target and finally the correlation is calculated and ploted. Thus, an acceptable peak is obtained with a little of noise on its surroundings in the correlation plane, nevertheless it should be noted that this result only appears when the test image is exactly one of the reference images, since when another picture (not belonging to the reference sample) of the same subject is presented as target, the correlation vanishes and no proper peak is to be seen in the plane. 
-
- Target and References | BCOM filter Correlation result 
-:-------------------------:|:-------------------------:
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface3_Input.png)  |  ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface3_Corr_BCOMfilter.png)
-
-Following this result, a fourth trial is executed on the same manner but usinig 20 references. This attempt, gives a good result just as  the previous one when the test image is also part of the reference set, but also in some special cases a peak appears when the test image is not part of the references, which leads to belive that increasing the amount of references solves the problem. However, even though having a bigger reference set surly improves the result, the problem with the verification in this case seems to be link to the fact of a non existing protocol to take the reference and test pictures, which could cause problems of intensity and aliniation when treating with them. Therefore, these protocols alongside a proper pre-processing stage of the images are to be created and implemented.    
-
- Target is also in Reference set | BCOM filter correlation result
-:-------------------------:|:-------------------------:
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface4_Input.png)  |  ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface4_Corr_BCOMfilter.png)
-
- Target isn't in Reference set | BCOM filter correlation result
-:-------------------------:|:-------------------------:
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface4_Input_Extra.png)  |  ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface4_Corr_BCOMfilter-Extra.png)
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface4_Input_Extra2.png)  |  ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCface4_Corr_BCOMfilter-Extra2.png)
-
-***  
-## VLC-FACE RECOGNITION (METHOD 2)
-
-The idea is to take as reference images only the eyes and nose of the test subject, but since the references and the target image will now have different sizes, a mechanism should be used to avoid incongruences when operating with matrices and allowing these pertinent calculations to be performed between them in the code from MATLAB. Therefore, two options are propose and described bellow. The technique used to calculate the correlation remains the same and also, in both options the binarized filter is used since it has prove to be the most effective yet.
-
-As a first attempt to correct this drawback with sizes, zeros are added (with the function padarray) to the FT spectra of each reference so that the "Original Matrix" representing the transform remains in the center of the new one, which now does match in size with the spectrum of the target and correlation can be calculated. A test is performed for a single reference and subsequently for 10. In both cases, a region with multiple peaks located non-uniformly, with different intensities and lengths is obtained in the correlation plane, making it difficult to make a reliable interpretation.
-
- Target and References | BCOM filter correlation result
-:-------------------------:|:-------------------------:
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCeyes4_Input.png)  |  ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCeyes4_Corr_BCOMfilter.png)
-    
-The second way tried to solve the problem with the sizes is carried out analogously to the first, but this time, the zeros are added directly to the matrix that represents the reading of the reference image. Just as before the method is implemented first to a single reference and then to 10 references, resulting in both cases a irreguar surface with no clear interpretation on the correlation plane.
-
-Target and References | BCOM filter correlation result
-:-------------------------:|:-------------------------:
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCeyes5_Input.png)  |  ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Results/No%20pre-processing/VLCeyes5_Corr_BCOMfilter.png)
+- [1] A. Alfalou and C. Brosseau, Understanding Correlation Techniques for Face Recognition: From Basics to Applications, Face Recognition, 10.5772/8935, 2010, pp. 353-380.
+- [2] J.L. de Bougrenet de la Tocnaye, E. Quémener and Y. Pétillot, Composite versus multichanel binary phase-only filtering, Applied Optics, Vol. 36, No. 26, 10th of September 1997,pp. 6646-6653.
+- [3] Weaver C. S. & Goodman J. W. (1966). A Technique for Optically Convolving Two
+Functions. Applied Optics, 5, 1248-1249.
+- [4] Vander Lugt, A. (1964). Signal detection by complex spatial filtering. IEEE Trans. Info.
+Theory, IT-10, 139-145.
