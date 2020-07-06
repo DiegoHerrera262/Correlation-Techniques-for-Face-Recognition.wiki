@@ -67,4 +67,54 @@ For a more refined construction of the filter some sort of **registration** of t
 
 ![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/DemoMACE.png)
 
-As can be seen in the figure above, the MACE filter produces very sharp peaks for images in the true class, and a quite noisy correlation plane for impostor or false images. In principle, this is due to the *whitening* of the image spectra. However, even though some finer details can be introduced to the filter, the high-frequency noise present in the raw images can have a profound influence in the correlation output. Hence, the MACE filter tends to be **quite sensitive to noise in the image**. This problem can be largely overcome by the application of a Wiener filter in the preprocessing stage.
+
+
+
+## HCOM Filters
+The composite filter, represented by H<sub>COM</sub> is also based on a linear combination involving a subset of the reference set of images (known as the *Training set*) since it allows to merge several versions of those type of images and it also can be useful to solve sensitivity issues thanks to rotations or scaling operations [1].
+### Mathematical definition
+The way this filter can be constructed is by a simple standard linear combination:
+<p align="center">
+H<sub>COM</sub>= &Sigma;<sub>i</sub> a<sub>i</sub> R<sub>i</sub> 
+</p>
+Where the weights a<sub>i</sub> are specifically chosen to optimize some cost function which depends on the desire application, whereas the term R<sub>i</sub> represents the Fourier spectrum of the ith training image used to construct the filter [1].
+
+As was mentioned before, the propper election of the linear combination coefficients is a crucial step to enhance the filter behaviour, ensuring its correct performance. Thus, one of these selection criteria is based on the Peak-to-Correlation Energy value or PCE, which is defined as the energy of the peak on the plane, normalized to the total energy on the plane.
+
+Based on the study done by de la Tocnaye, Quémener and Pétillot [2], the process to select the constants is done as follows:
+1. Compute all the Fourier transforms of the training set images, that is, calculate  R<sub>i</sub for all values of i and also calculate the spectrum  T for a chosen test image. 
+2. Perform the product T*R<sub>i</sub for all values of i and calculate its inverse Fourier transform. This would be defined as a *Partial correlation* or PC, since it represents the correlation between the  tartget and a single reference with  the absence of a filter. Therefore, if there are N samples on the training set, one gets virtually N different *Partial Correlation Planes*.
+3. Now, define a total correlation plane as :    
+<p align="center">
+C= FT<sup>-1</sup>{T*&Sigma;<sub>i</sub> R<sub>i</sub>} 
+</p>
+4. Now, since each partial correlation gives a different peak, a PCE value for each of them can be defined as:
+ 
+PCE<sub>i</sub>=E<sub>i</sub>/E<sub>C</sub>
+
+Where E<sub>i</sub> represents the energy of the peak on the ith partial correlation and E<sub>C</sub> is the energy of the total correlation plane defined above.
+
+5. Finally the weights are found as a<sub>i</sub>=[PCE<sub>i</sub>]<sup>-\b</sup> . where b is is a constant value between 0.5 and 1.5
+
+## HBCOM filters
+A binarized composite filter can also be design and is defined as follows:
+
+H<sub>BCOM</sub>= sgn[Re{&Sigma;<sub>i</sub> a<sub>i</sub> R<sub>i</sub>}]
+Where Re{x} represents the real part of x and sgn is the sign function which is defined as 
+sgn(x)= 1 if x>0; 0 if x=0; -1 if x<0.
+
+The method used to calculate the weights remains the same and the process to design it by computational methods is described in the next section  
+
+
+### Computation algorithm
+
+
+
+### Expected Performance
+
+
+
+
+- [1] A. Alfalou and C. Brosseau, Understanding Correlation Techniques for Face Recognition: From Basics to Applications, Face Recognition, 10.5772/8935, 2010, pp. 353-380.
+- [2] J.L. de Bougrenet de la Tocnaye, E. Quémener and Y. Pétillot, Composite versus multichanel binary phase-only filtering, Applied Optics, Vol. 36, No. 26, 10th of September 1997,pp. 6646-6653.
+
