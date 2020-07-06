@@ -82,34 +82,62 @@ Where the weights a<sub>i</sub> are specifically chosen to optimize some cost fu
 As was mentioned before, the propper election of the linear combination coefficients is a crucial step to enhance the filter behaviour, ensuring its correct performance. Thus, one of these selection criteria is based on the Peak-to-Correlation Energy value or PCE, which is defined as the energy of the peak on the plane, normalized to the total energy on the plane.
 
 Based on the study done by de la Tocnaye, Quémener and Pétillot [2], the process to select the constants is done as follows:
-1. Compute all the Fourier transforms of the training set images, that is, calculate  R<sub>i</sub for all values of i and also calculate the spectrum  T for a chosen test image. 
-2. Perform the product T*R<sub>i</sub for all values of i and calculate its inverse Fourier transform. This would be defined as a *Partial correlation* or PC, since it represents the correlation between the  tartget and a single reference with  the absence of a filter. Therefore, if there are N samples on the training set, one gets virtually N different *Partial Correlation Planes*.
+1. Compute all the Fourier transforms of the training set images, that is, calculate  R<sub>i</sub> for all values of i and also calculate the spectrum  T for a chosen test image. 
+2. Perform the product T*R<sub>i</sub> for all values of i and calculate its inverse Fourier transform. This would be defined as a *Partial correlation* or PC, since it represents the correlation between the  tartget and a single reference with  the absence of a filter. Therefore, if there are N samples on the training set, one gets virtually N different *Partial Correlation Planes*.
 3. Now, define a total correlation plane as :    
 <p align="center">
 C= FT<sup>-1</sup>{T*&Sigma;<sub>i</sub> R<sub>i</sub>} 
 </p>
 4. Now, since each partial correlation gives a different peak, a PCE value for each of them can be defined as:
- 
+<p align="center"> 
 PCE<sub>i</sub>=E<sub>i</sub>/E<sub>C</sub>
-
+</p>
 Where E<sub>i</sub> represents the energy of the peak on the ith partial correlation and E<sub>C</sub> is the energy of the total correlation plane defined above.
 
-5. Finally the weights are found as a<sub>i</sub>=[PCE<sub>i</sub>]<sup>-\b</sup> . where b is is a constant value between 0.5 and 1.5
+5. Finally the weights are found as a<sub>i</sub>=[PCE<sub>i</sub>]<sup>-b</sup> . where b is is a constant value between 0.5 and 1.5
 
 ## HBCOM filters
-A binarized composite filter can also be design and is defined as follows:
-
+A binarized composite filter can also be design and is defined as follows [2]:
+<p align="center">
 H<sub>BCOM</sub>= sgn[Re{&Sigma;<sub>i</sub> a<sub>i</sub> R<sub>i</sub>}]
+</p>
 Where Re{x} represents the real part of x and sgn is the sign function which is defined as 
+<p align="center">
 sgn(x)= 1 if x>0; 0 if x=0; -1 if x<0.
-
-The method used to calculate the weights remains the same and the process to design it by computational methods is described in the next section  
-
+</p>
+The method used to calculate the weights remains the same and the process to design the filter by computational methods is described in the next section  
 
 ### Computation algorithm
+Before designing the HBCOM filter, is worth mentioning that in order to get its best performance,  the images must go through a pre-processing stage, where the entire set of samples (which includes the training set and the test images) must follow certain specified steps for their adquisition and refinement.  
+The filter is constructed in MATLAB,  by means of the following algorithm
 
-
-
+1. Read the pre-processed images and chose the training sample 
+```Matlab
+for j = 1:subspace_size
+            % read image from training set
+            filename = [base '/' Data(j).name];
+            im = imread(filename);
+            usedImages{end+1} = filename;
+            disp(['Used image: ' Data(j).name]);
+            % Compute xcorr with template
+            fftim = fft2(im);
+            corrplane = abs(fftshift(ifft2(...
+                conj(fftsamp) .* fftim...
+                )));
+            % cumulative xcorr
+            totalxcorr = totalxcorr + corrplane;
+            % Plane energy
+            PE = max(corrplane(:))^2;
+            % Update filter
+            filter = filter + (PE)^(-0.8) * fftim;
+        end
+        % Total energy
+        etot = sum(abs(totalxcorr).^2,'all');
+        % Binarize + real
+        filter = sign(real(1.0/etot^(-0.8) * filter));       
+ ```
+The filter is calculated and store for future implimentations using a specific test image and a random number of training samples. Howevewr it is important to chose properly this image in which the filter bases its construction on, for more details about the HBCOM filter construction, the reader is reffered to the function [HBCOM_Filter.m](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Routines/FilterSynth/HBCOM_Filter.m)    
+          
 ### Expected Performance
 
 
