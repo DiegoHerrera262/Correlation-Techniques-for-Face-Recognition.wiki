@@ -62,3 +62,9 @@ filter = reshape(filter,orsize(1),orsize(2));
 ```
 
 For a more refined construction of the filter some sort of **registration** of the training images is necessary. This is an iterative process in which the images that enter in the filter are chosen with the criteria that a normalization metric of the correlation output, when applied to a candidate training image should be the worst over the training set. In other words, the filter is updated to contain the worst performing image in the training set. Usually, some sort of **alignment** of the output peaks is necessary. The registration process is somewhat lengthy and the reader is referred to the function [MACE_Filter.m](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Routines/FilterSynth/MACE_Filter.m) for more details.
+
+### Expected Performance
+
+![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/DemoMACE.png)
+
+As can be seen in the figure above, the MACE filter produces very sharp peaks for images in the true class, and a quite noisy correlation plane for impostor or false images. In principle, this is due to the *whitening* of the image spectra. However, even though some finer details can be introduced to the filter, the high-frequency noise present in the raw images can have a profound influence in the correlation output. Hence, the MACE filter tends to be **quite sensitive to noise in the image**. This problem can be largely overcome by the application of a Wiener filter in the preprocessing stage.
