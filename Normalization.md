@@ -1,1 +1,1 @@
-Hola mundo
+When computing correlation planes it is readily seen that the peak intensity depends on the overall intensity of the query image and the training images used on the filter. Hence, a proper normalization metric is needed to address this problem. Those metrics are used as an indicator of the peak sharpness in the correlation output. Their value is of huge importance for devising a decision algorithm in the context of biometric verification.
