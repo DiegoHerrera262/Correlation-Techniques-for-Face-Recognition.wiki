@@ -1,44 +1,39 @@
-When computing correlation planes it is readily seen that the peak intensity depends on the overall intensity of the query image and the training images used on the filter. Hence, a proper normalization metric is needed to address this problem. Those metrics are used as an indicator of the peak sharpness in the correlation output. Their value is of huge importance for devising a decision algorithm in the context of biometric verification.
+# Optical Correlators
+As mentioned before, the basics behind the optical correlation techniques studied in this project are correlators based on a "4f" setup, a comparison between test and reference images and peak detection on correlation plane. Thus, there are two main architectures used for correlators known as the Joint Transform Correlator or JTC and the Vander Lugt Correlator or VLC.
 
-## Peak-to-sidelobe Ratio (PSR)
+## JOINT TRANSFORM CORRELATOR
 
-As its name suggests, PSR is a measure of the ratio of the height of the peak to its width. This metric is computed by a simple formula
+First introduced by Weaver and Goodman around 1966 [3], where they set the basis
+and conditions for implementing optical methods to obtain, and display on a plane, the correlation between a target image and a reference sample (Stracted from a stablish database). Later on, the JTC architecture was improved and obtimized by means of the "4f" setup and the binarization of the spectrum by making use of a SLM modulator, which can be enhaced even more by intruducing a non-linearity in the furier plane, which is located in the middle of the two lenses at their focal planes.[1]
 
-<p align="center">
-PSR = (peak - &mu;)/&sigma;
-</p>
+The main characteristic of the JTC set up is that both the target and the reference image are located at certain distance from each other on the input plane, thus, the correlation function shows three main peaks representing the self-correlation of each sample for the central one and the cross-correlation for the outer peaks. Therefore, the montage and  diagram of how the correlator works, is shown below.
 
-In general, this metric is evaluated using convolution for the entire correlation plane. However, for simple applications, it is enough to select a patch in the correlation plane that contains the maximum value of the intensity, and compute mean and standard deviation over the patch. A simple code in MATLAB that performs the computation is presented next:
+![fig1](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/JTC_MONTAGE_(ALFALUS_ARTICLE).png) 
+*Fig1. Image taken from [1]*
 
-```Matlab
-%% Locate vicinity of peak
-% Find peak value and location
-[peak, idx] = max(corplane(:));
-[Y, X] = size(corplane);
-[y, x] = ind2sub(size(corplane),idx);
-% Size of PSE window
-deltax = int16(0.4*X); deltay = int16(0.4*Y);
-% Crop window
-y_lim = max(y-deltay,1):min(y+deltay,Y);
-x_lim = max(x-deltax,1):min(x+deltax,X);
-data = corplane(...
-       y_lim,...
-       x_lim);
-    
-%% Compute PSE on window
-pse = (peak - mean(data(:)))/std(data(:));
-```
+Subsequently, the ideal result on the correlation plane is to get sharp and bright peaks with no noise, which is attempted by application of the non-linearity on the Fourier plane, employing certain types of SLM modulators or other techniques. Altough some of these various settings contribute to have better discrimination on the result, they can suffer from major drawbacks.
+As an example of one of these issues, consider a non-linear joint transform correlator (JTC-NL) where two SLM modulators are put into use, one of them placed at the input plane to lay out both images at the time, the other modulator is located at the Fourier plane to read the joint spectrum. The inconvinient that arises for this setup, is realated to resolution dependence on the modulators quality and on the other hand, the lenses to be used also require some restrictions [1].   
 
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/DemoMACE.png)
+As a final note on the JTC architecture, is worth mentioning that there are some applications for the correlator on the facial recognition field, with different variations of the architecture. However, the main focus of the project will be on the VLC correlator which is described bellow.     
 
-In the image above, the correlation plane on the left has a PSR = 167.67, while the one on the right has a PSR = 13.40. The lesson here is that
+## VANDER LUGT CORRELATOR
+Just as the JTC, the Vander Lugt Correlator is based on a "4f" setup and uses the spectrum of target and reference images to obtain a result in a corralation plane that dictates how similar they are. Nevertheless, the VLC settings and performance features still differ drasticly from the JTC, mainly because in the former the input plane only contains the target image.
 
-> A high value of the PSR metric strongly suggest the presence of the biometric of interest in the query image, whereas a low PSR value indicates that the biometric might not be in the scene.
+Perhaps the most important characteristic of the VLC architecture is the usage of correlation filters, which are usually constructed from a group of reference images and are meant to be applied to the test image spectrum. Afterwards, a second Fourier transform is computed and finally the result appears in the correlation plane as a single peak, which ideally, when the images coincide, must be sharp, brigth and as centered as possible. For the physical montage, the idea is to use a linearly polarized parallel beam as a light source to illumine the input plane, after which the test image FT is performed thanks to a lens, next the chosen filter is applied employing a SLM modulator on the Fourier plane. Finally a second lens performs yet another FT and the resulting correlation plane is to be displayed on a CCD camera [1]. The basics of the VLC montage settings and a diagram of how it works are presented bellow.
 
-This fact is exploited in the classifier algorithm for verification. By thresholding the value of the metric for true matches, it is possible to decide whether the biometric of interest is present or not. If the correlation filter is designed properly, the ideal value of the threshold can be easily found by considering the ROC space. With datasets obtained via the suggested protocol, errors lower than 1% can be seen.
+![fig2](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/VLC_MONTAGE_(ALFALUS_ARTICLE).png)   
+*Fig2. Image taken from [1]*
 
-In the image bellow the usage of PSR metric for classifying is illustrated. The PSR metric is computed for true class and false class images, and it is clear that the true class has consistently larger values than the false class. Furthermore, the mean values for true and false class are quite different, which implies that the thresholding is expected to be very effective.
+As was mentioned before, the correlation filters play a huge role when it comes to the VLC architecture, therefore is necessary to construct an appropiate filter to obtain the most favourable result possible. 
 
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/demoPSR.png)
+Now, the main goal of this project was to desing a computational algorithm capable of performing an accurate facial verification process based on a purely optical fashion represented by the computational simulation of a Vander Lugt correlator as well as the inclusion of three different types of filters (MACE, MINACE and BCOM). Thus, once a certain filter is built, its implementation on the VLC correlator is really straightforward.
 
-In the image above, the location of the peak for true class images is shown. The location is consistent over the dataset, as is expected from the data acquisition algorithm.
+
+
+
+- [1] A. Alfalou and C. Brosseau, Understanding Correlation Techniques for Face Recognition: From Basics to Applications, Face Recognition, 10.5772/8935, 2010, pp. 353-380.
+- [2] J.L. de Bougrenet de la Tocnaye, E. Quémener and Y. Pétillot, Composite versus multichanel binary phase-only filtering, Applied Optics, Vol. 36, No. 26, 10th of September 1997,pp. 6646-6653.
+- [3] Weaver C. S. & Goodman J. W. (1966). A Technique for Optically Convolving Two
+Functions. Applied Optics, 5, 1248-1249.
+- [4] Vander Lugt, A. (1964). Signal detection by complex spatial filtering. IEEE Trans. Info.
+Theory, IT-10, 139-145.
