@@ -1,1 +1,15 @@
-Hola mundo
+As mentioned before, a simple classification algorithm for biometric verification is based on a binary decision based on the normalization metric. The higher the metric, the stronger the possibility that the biometric of interest is in the query image. By comparing with a suitable threshold value, it is possible to decide if there is a match somewhere on the image plane. The performance of this type of classifiers can be carried out in **ROC space**. In this space, the rate of accurately categorized images over a true-class dataset is compared to the rate of falsely identified matches over a false-class dataset. Considering the so called **confusion matrix** and the behavior of the classifier in the ROC space it is possible to obtain not only the *ideal* threshold value, but also the *expected error* in the performance of the filter.
+
+## Fundamental Concepts
+
+When developing a classifier algorithm it is clear that some images are going to be falsely identified as matches, whereas some might possibly be wrongly classified as no-match. Hence, four important quantities should be computed to measure the performance of the algorithm and characterize the tradeoff between accuracy and simplicity of the biometric recognition application:
+
+1. **True Positive Rate (TPR):** Over a true-class dataset, it measures the ratio of accurately identified matches to the total number of true matches in the set. Ideally, the classifier should give a TPR = 1.
+
+1. **False Negative Rate (FNR):** Over a true-class dataset, it measures the ratio of wrongly rejected matches to the total number of true matches in the set. Ideally, the classifier should give a FNR = 0.
+
+1. **False Positive Rate (FPR):** Over a false-class dataset, it measures the ratio of wrongly identified matches to the total number of impostor images in the set. Ideally, the classifier should give a FPR = 0.
+
+1. **True Negative Rate (TNR):** Over a false-class dataset, it measures the ratio of accurately rejected matches to the total number of impostor images in the set. Ideally, the classifier should give a TNR = 1.
+
+In the above image the considered indicators are arranged in the so called **confusion matrix**. It is clear that the better the performance, the similar would that matrix be to the identity matrix. For a particular value of the threshold metric value, there is a corresponding confusion matrix. If that value is too low, virtually all images would be classified as matches and TPR = 1, FPR = 1. On the other hand, if it is too high, TPR = 0, FPR = 0. In both cases, the classifier is said to operate like a random classifier. For certain values of the threshold, the classifier might perform perfectly, then TPR = 1, FPR = 0. That last condition is constrained by the actual metric computation and its ability to discriminate properly between true-class and false-class sets.
