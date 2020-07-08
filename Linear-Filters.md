@@ -65,10 +65,9 @@ For a more refined construction of the filter some sort of **registration** of t
 
 ### Expected Performance
 
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/DemoMACE.png)
-
-
-
+<p align="center">
+<img width="500" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/DemoMACE.png">
+</p>
 
 ## HCOM Filters
 The composite filter, represented by H<sub>COM</sub> is also based on a linear combination involving a subset of the reference set of images (known as the *Training set*) since it allows to merge several versions of those type of images and it also can be useful to solve sensitivity issues thanks to rotations or scaling operations [1].
@@ -139,7 +138,9 @@ The filter is calculated and store for future implimentations using a specific t
           
 ### Expected Performance
 
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/WorkLogResults-Luis/Final_preprocessing.png)
+<p align="center">
+<img width="500" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/WorkLogResults-Luis/Final_preprocessing.png">
+</p>
 
 Based on the image shown above, is clear that the HBCOM filters is able to propperly discriminate between a false sample and a real one, additionally, the correlation plane for the true class gives a truly sharp and bright peak with almost no noise, which is a sign of reliability on its performance. 
 
