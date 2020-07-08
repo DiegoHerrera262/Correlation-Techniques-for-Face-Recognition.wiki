@@ -6,10 +6,10 @@ The simulations for this filter were carried out using the corresponding protoco
 
 |Subject|Ref. Imag.|Num. Images|
 |:-----:|:-------:|:----------:|
-|A|1|4|
-|D|2|4|
-|N|3|4|
-|G|4|4|
+|A|46|2|
+|D|1|2|
+|N|165|2|
+|G|40|2|
 
 The following ROC curves were obtained carrying out the process described in the methodology. The figures correspond to A (upper left), D (upper right), N (bottom left) and G (bottom right).
 
@@ -24,10 +24,10 @@ From the plots above, the optimal threshold metric was computed, and also the pe
 
 |Subject|Threshold|TPR|FPR|FNR|TPR|
 |:-----:|:-------:|:-:|:-:|:-:|:-:|
-|A|9.5899|1|0|0|1|
-|D|8.8388|1|0.0034|0|0.9966|
-|N|5.9093|0.8995|0.0972|0.1005|0.9028|
-|G|7.1801|1|0|0|1|
+|A|20.2|0.9849|0.0101|0.0151|0.9899|
+|D|21.7|0.9950|0.0017|0.0050|0.9983|
+|N|10.8|0.8442|0.1608|0.1558|0.8392|
+|G|23.4|0.9598|0.0469|0.0402|0.9531|
 
 ## HBCOM
 
