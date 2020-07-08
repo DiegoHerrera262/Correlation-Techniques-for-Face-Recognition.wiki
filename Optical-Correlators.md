@@ -28,12 +28,3 @@ As was mentioned before, the correlation filters play a huge role when it comes 
 
 Now, the main goal of this project was to desing a computational algorithm capable of performing an accurate facial verification process based on a purely optical fashion represented by the computational simulation of a Vander Lugt correlator as well as the inclusion of three different types of filters (MACE, MINACE and BCOM). Thus, once a certain filter is built, its implementation on the VLC correlator is really straightforward.
 
-
-
-
-- [1] A. Alfalou and C. Brosseau, Understanding Correlation Techniques for Face Recognition: From Basics to Applications, Face Recognition, 10.5772/8935, 2010, pp. 353-380.
-- [2] J.L. de Bougrenet de la Tocnaye, E. Quémener and Y. Pétillot, Composite versus multichanel binary phase-only filtering, Applied Optics, Vol. 36, No. 26, 10th of September 1997,pp. 6646-6653.
-- [3] Weaver C. S. & Goodman J. W. (1966). A Technique for Optically Convolving Two
-Functions. Applied Optics, 5, 1248-1249.
-- [4] Vander Lugt, A. (1964). Signal detection by complex spatial filtering. IEEE Trans. Info.
-Theory, IT-10, 139-145.
