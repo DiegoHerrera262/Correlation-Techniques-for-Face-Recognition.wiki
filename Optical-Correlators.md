@@ -1,4 +1,3 @@
-# Optical Correlators
 As mentioned before, the basics behind the optical correlation techniques studied in this project are correlators based on a "4f" setup, a comparison between test and reference images and peak detection on correlation plane. Thus, there are two main architectures used for correlators known as the Joint Transform Correlator or JTC and the Vander Lugt Correlator or VLC.
 
 ## JOINT TRANSFORM CORRELATOR
