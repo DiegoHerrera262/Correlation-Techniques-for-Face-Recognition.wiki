@@ -20,7 +20,7 @@ In the above image the considered indicators are arranged in the so called **con
 
 ## ROC Space
 
-The Receiver Operating Characteristic is a common performance metric for statistical classifiers. These curves are obtained by plotting the TPR vs. FPR. The more accurate the classifier, the nearer would its ROC point be to the ideal (1,1). The random classifiers tend to locate near the principal diagonal of the plane (y = x). A sample of a typical ROC curve is shown in the figure bellow (taken from *Alofeu et. al.*).
+The Receiver Operating Characteristic is a common performance metric for statistical classifiers. These curves are obtained by plotting the TPR vs. FPR. The more accurate the classifier, the nearer would its ROC point be to the ideal (1,1). The random classifiers tend to locate near the principal diagonal of the plane (y = x). A sample of a typical ROC curve is shown in the figure bellow (taken from *Afalou et. al.*).
 
 <p align="center">
   <img src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/demoROC.png">
