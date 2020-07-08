@@ -2,6 +2,8 @@ The fundamental references of the project are:
 
 * [Understanding Correlation Techniques for Face Recognition: From Basics to Applications, Face Recognition. Afalou et. al.](https://hal.archives-ouvertes.fr/hal-00579191/PDF/22.pdf)
 
+*[Composite versus multichannel binary phase-only filtering.  de la Tocnaye, Quemener & Petillot](https://www.researchgate.net/publication/5591760_Composite_versus_multichannel_binary_phase-only_filtering)
+
 * [Face Verification using Correlation Filters. Kumar et. Al.](https://users.ece.cmu.edu/~kumar/Biometrics_AutoID.pdf)
 
 * [MACE Correlation Filter Algorithm for Face Verification ni Surveillance. Omidora et. Al.](https://www.researchgate.net/profile/Abayomi_Alli_Adebayo/publication/254864777_MACE_Correlation_Filter_Algorithm_for_Face_Verification_in_Surveillance_Scenario/links/0c96051ff8dab1eda2000000/MACE-Correlation-Filter-Algorithm-for-Face-Verification-in-Surveillance-Scenario.pdf?origin=publication_detail)
