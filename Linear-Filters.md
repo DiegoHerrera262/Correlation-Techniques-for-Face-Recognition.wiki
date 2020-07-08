@@ -143,8 +143,3 @@ The filter is calculated and store for future implimentations using a specific t
 
 Based on the image shown above, is clear that the HBCOM filters is able to propperly discriminate between a false sample and a real one, additionally, the correlation plane for the true class gives a truly sharp and bright peak with almost no noise, which is a sign of reliability on its performance. 
 
-
-
-- [1] A. Alfalou and C. Brosseau, Understanding Correlation Techniques for Face Recognition: From Basics to Applications, Face Recognition, 10.5772/8935, 2010, pp. 353-380.
-- [2] J.L. de Bougrenet de la Tocnaye, E. Quémener and Y. Pétillot, Composite versus multichanel binary phase-only filtering, Applied Optics, Vol. 36, No. 26, 10th of September 1997,pp. 6646-6653.
-
