@@ -6,4 +6,12 @@ In orden to take suitable pictures, reduce undesirable noise and improve the per
   <img width="460" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/demoIllum.png">
 </p>
 
-Once the illumination setup is achieved, the next step consists in take snapshots of the subject and store them in a suitable database. For this purpose, it is necessary to establish a stable connection to a built-in webcam or, if not possible, to a external one like those included in smartphoones through  apps like **EpocCam** or **DroidCam**. 
+Once the illumination setup is achieved, the next step consists in take snapshots of the subject with a good format (PNG format is used in order to avoid several information losses) and store them in a suitable database. For this purpose, it is necessary to establish a stable connection to a built-in webcam or, if not possible, to a external one like those included in smartphones, through  apps like **EpocCam** or **DroidCam**, and to set up a proper resolution (in this case, for internal consistency, a 1280x720 resolution is recommended). 
+
+The snapshots are taken through a program which displays a preview image of the webcam on which a rectangle, with suitable previously fixed parameters, and a target within it, is placed. A demo of this preview is shown below.
+
+<p align="center">
+  <img width="460" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/demoInter.png">
+</p>
+
+The target is included for positioning reasons. The data adquisition protocol demands to center properly the images by locating the nose on the center of the target. Also, to esure that the eyebrows and upper part of the chin are located at the upper limits of the box. Additionally, to locate the lateral borders of the face in the corresponding sides of the box. Then, through some arguments and user commands, the program takes care of taking the sanpshots and save them into a properly designated database. It must be highlighted that the users should vary their gestures in the snapshots in order to ensure a diverse and complete database.  
