@@ -24,9 +24,9 @@ Now that the data acquisition is automated and optimized, one shall continue to 
 
 ### Image Preprocessing Toolbox 
 
-  * rgb2gray()
-  * Imadjust()
-  * Adapthisteq()
+  * rgb2gray(): 
+  * imadjust()
+  * adapthisteq()
   * im2bw()
   * bwlabel()
  
