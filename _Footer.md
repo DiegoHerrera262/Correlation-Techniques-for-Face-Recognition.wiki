@@ -4,6 +4,11 @@ The fundamental references of the project are:
 
 * [Composite versus multichannel binary phase-only filtering.  de la Tocnaye, Quemener & Petillot.](https://www.researchgate.net/publication/5591760_Composite_versus_multichannel_binary_phase-only_filtering)
 
+* [Signal detection by complex spatial filtering](https://ieeexplore.ieee.org/document/1053650)
+
+* [A Technique for Optically Convolving Two Functions](https://www.osapublishing.org/ao/abstract.cfm?uri=ao-5-7-1248)
+
+
 * [Face Verification using Correlation Filters. Kumar et. Al.](https://users.ece.cmu.edu/~kumar/Biometrics_AutoID.pdf)
 
 * [MACE Correlation Filter Algorithm for Face Verification ni Surveillance. Omidora et. Al.](https://www.researchgate.net/profile/Abayomi_Alli_Adebayo/publication/254864777_MACE_Correlation_Filter_Algorithm_for_Face_Verification_in_Surveillance_Scenario/links/0c96051ff8dab1eda2000000/MACE-Correlation-Filter-Algorithm-for-Face-Verification-in-Surveillance-Scenario.pdf?origin=publication_detail)
