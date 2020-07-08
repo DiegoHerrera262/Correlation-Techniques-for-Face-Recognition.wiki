@@ -29,7 +29,9 @@ data = corplane(...
 pse = (peak - mean(data(:)))/std(data(:));
 ```
 
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/DemoMACE.png)
+<p align="center">
+<img width="500" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/DemoMACE.png">
+</p>
 
 In the image above, the correlation plane on the left has a PSR = 167.67, while the one on the right has a PSR = 13.40. The lesson here is that
 
@@ -39,6 +41,8 @@ This fact is exploited in the classifier algorithm for verification. By threshol
 
 In the image bellow the usage of PSR metric for classifying is illustrated. The PSR metric is computed for true class and false class images, and it is clear that the true class has consistently larger values than the false class. Furthermore, the mean values for true and false class are quite different, which implies that the thresholding is expected to be very effective.
 
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/demoPSR.png)
+<p align="center">
+<img  src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/demoPSR.png">
+</p>
 
 In the image above, the location of the peak for true class images is shown. The location is consistent over the dataset, as is expected from the data acquisition algorithm.
