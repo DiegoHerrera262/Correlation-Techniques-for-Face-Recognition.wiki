@@ -5,3 +5,5 @@ In orden to take suitable pictures, reduce undesirable noise and improve the per
 <p align="center">
   <img width="460" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/demoIllum.png">
 </p>
+
+Once the illumination setup is achieved, the next step consists in take snapshots of the subject and store them in a suitable database. For this purpose, it is necessary to establish a stable connection to a built-in webcam or, if not possible, to a external one like those included in smartphoones through  apps like **EpocCam** or **DroidCam**. 
