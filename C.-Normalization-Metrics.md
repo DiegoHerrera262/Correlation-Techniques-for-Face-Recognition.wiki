@@ -28,8 +28,9 @@ data = corplane(...
 %% Compute PSE on window
 pse = (peak - mean(data(:)))/std(data(:));
 ```
-
-![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/DemoMACE.png)
+<p align="center">
+<img src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/DemoMACE.png">
+</p>
 
 In the image above, the correlation plane on the left has a PSR = 167.67, while the one on the right has a PSR = 13.40. The lesson here is that
 
