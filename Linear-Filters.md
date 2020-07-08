@@ -111,7 +111,6 @@ The method used to calculate the weights remains the same and the process to des
 Before designing the HBCOM filter, is worth mentioning that in order to get its best performance,  the images must go through a pre-processing stage, where the entire set of samples (which includes the training set and the test images) must follow certain specified steps for their adquisition and refinement.  
 The filter is constructed in MATLAB,  by means of the following algorithm
 
-1. Read the pre-processed images and chose the training sample 
 ```Matlab
 for j = 1:subspace_size
             % read image from training set
@@ -140,6 +139,9 @@ The filter is calculated and store for future implimentations using a specific t
           
 ### Expected Performance
 
+![](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/WorkLogResults-Luis/Final_preprocessing.png)
+
+Based on the image shown above, is clear that the HBCOM filters is able to propperly discriminate between a false sample and a real one, additionally, the correlation plane for the true class gives a truly sharp and bright peak with almost no noise, which is a sign of reliability on its performance. 
 
 
 
