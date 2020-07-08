@@ -1,6 +1,6 @@
 The fundamental references of the project are:
 
-* [A. Alfalou and C. Brosseau, Understanding Correlation Techniques for Face Recognition: From Basics to Applications, Face Recognition, 10.5772/8935, 2010, pp. 353-380.](Understanding Correlation Techniques for Face Recognition: From Basics to Applications, Face Recognition. Afalou et. al.)
+* [https://hal.archives-ouvertes.fr/hal-00579191/PDF/22.pdf](Understanding Correlation Techniques for Face Recognition: From Basics to Applications, Face Recognition. Afalou et. al.)
 
 * [Face Verification using Correlation Filters. Kumar et. Al.](https://users.ece.cmu.edu/~kumar/Biometrics_AutoID.pdf)
 
