@@ -22,8 +22,8 @@ From the plots above, the optimal threshold metric was computed, and also the pe
 
 |Subject|Threshold|TPR|FPR|FNR|TPR|
 |:-----:|:-------:|:-:|:-:|:-:|:-:|
-|Andrés|9.5899|1|0|0|1|
-|Diego|8.8388|1|0.0034|0|0.9966|
-|Nicolás|5.9093|0.8995|0.0972|0.1005|0.9028|
-|Germán|7.1801|1|0|0|1|
+|A|9.5899|1|0|0|1|
+|D|8.8388|1|0.0034|0|0.9966|
+|N|5.9093|0.8995|0.0972|0.1005|0.9028|
+|G|7.1801|1|0|0|1|
 
