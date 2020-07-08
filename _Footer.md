@@ -2,7 +2,7 @@ The fundamental references of the project are:
 
 * [Understanding Correlation Techniques for Face Recognition: From Basics to Applications, Face Recognition. Afalou et. al.](https://hal.archives-ouvertes.fr/hal-00579191/PDF/22.pdf)
 
-*[Composite versus multichannel binary phase-only filtering.  de la Tocnaye, Quemener & Petillot](https://www.researchgate.net/publication/5591760_Composite_versus_multichannel_binary_phase-only_filtering)
+* [Composite versus multichannel binary phase-only filtering.  de la Tocnaye, Quemener & Petillot.](https://www.researchgate.net/publication/5591760_Composite_versus_multichannel_binary_phase-only_filtering)
 
 * [Face Verification using Correlation Filters. Kumar et. Al.](https://users.ece.cmu.edu/~kumar/Biometrics_AutoID.pdf)
 
