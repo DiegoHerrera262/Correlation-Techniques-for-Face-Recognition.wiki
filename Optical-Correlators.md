@@ -1,6 +1,6 @@
 As mentioned before, the basics behind the optical correlation techniques studied in this project are correlators based on a "4f" setup, a comparison between test and reference images and peak detection on correlation plane. Thus, there are two main architectures used for correlators known as the Joint Transform Correlator or JTC and the Vander Lugt Correlator or VLC.
 
-## JOINT TRANSFORM CORRELATOR
+## Joint Transform Correlator
 
 First introduced by Weaver and Goodman around 1966 [3], where they set the basis
 and conditions for implementing optical methods to obtain, and display on a plane, the correlation between a target image and a reference sample (Stracted from a stablish database). Later on, the JTC architecture was improved and obtimized by means of the "4f" setup and the binarization of the spectrum by making use of a SLM modulator, which can be enhaced even more by intruducing a non-linearity in the furier plane, which is located in the middle of the two lenses at their focal planes.[1]
@@ -15,7 +15,8 @@ As an example of one of these issues, consider a non-linear joint transform corr
 
 As a final note on the JTC architecture, is worth mentioning that there are some applications for the correlator on the facial recognition field, with different variations of the architecture. However, the main focus of the project will be on the VLC correlator which is described bellow.     
 
-## VANDER LUGT CORRELATOR
+## Vander Lugt Correlator
+
 Just as the JTC, the Vander Lugt Correlator is based on a "4f" setup and uses the spectrum of target and reference images to obtain a result in a corralation plane that dictates how similar they are. Nevertheless, the VLC settings and performance features still differ drasticly from the JTC, mainly because in the former the input plane only contains the target image.
 
 Perhaps the most important characteristic of the VLC architecture is the usage of correlation filters, which are usually constructed from a group of reference images and are meant to be applied to the test image spectrum. Afterwards, a second Fourier transform is computed and finally the result appears in the correlation plane as a single peak, which ideally, when the images coincide, must be sharp, brigth and as centered as possible. For the physical montage, the idea is to use a linearly polarized parallel beam as a light source to illumine the input plane, after which the test image FT is performed thanks to a lens, next the chosen filter is applied employing a SLM modulator on the Fourier plane. Finally a second lens performs yet another FT and the resulting correlation plane is to be displayed on a CCD camera [1]. The basics of the VLC montage settings and a diagram of how it works are presented bellow.
