@@ -1,20 +1,24 @@
 ## HBCOM
 
-The simulations for this filter were carried out using the corresponding protocol described in the Readme. The following parameters were used when building the filters
+The simulations for this filter were carried out using the corresponding protocol described in the Readme. The following parameters were used when building the filters:
 
 |Subject|Ref. Imag.|Num. Images|
 |:-----:|:-------:|:----------:|
-|Andrés|1|4|
-|Diego|2|4|
-|Nicolás|3|4|
-|Germán|4|4|
+|A|1|4|
+|D|2|4|
+|N|3|4|
+|G|4|4|
+
+The following ROC curves were obtained following the process depicted in the methodology. The figures correspond to A (upper left), D (upper right), N (bottom left) and G (bottom right). 
 
 <p align="center">
-<img src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_Andres_HBCOM.png">
-<img src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_Diego_HBCOM.png">
-<img src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_Nicolas_HBCOM.png">
-<img src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_German_HBCOM.png">
+<img width="600" height="450" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_Andres_HBCOM.png">
+<img width="600" height="450" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_Diego_HBCOM.png">
+<img width="600" height="450" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_Nicolas_HBCOM.png">
+<img width="600" height="450" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_German_HBCOM.png">
 </p>
+
+From the plots above, the optimal threshold metric was computed, and also the performance indicators associated to the classifier algorithm.
 
 |Subject|Threshold|TPR|FPR|FNR|TPR|
 |:-----:|:-------:|:-:|:-:|:-:|:-:|
