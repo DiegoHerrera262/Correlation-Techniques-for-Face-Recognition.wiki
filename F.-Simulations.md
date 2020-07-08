@@ -1,3 +1,5 @@
+For demonstrating the capabilities of linear correlation filters for facial recognition, the captured datasets where used to develop a classifier based on facial features using MACE and HBCOM filters. By ROC analysis, the optimal threshold values for the classifiers where computed and the corresponding performance indicators where calculated. The results are presented bellow.
+
 ## MACE
 
 The simulations for this filter were carried out using the corresponding protocol described in the Readme. The following parameters were used when building the filters:
