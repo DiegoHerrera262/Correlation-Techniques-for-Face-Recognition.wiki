@@ -14,10 +14,10 @@ The simulations for this filter were carried out using the corresponding protoco
 The following ROC curves were obtained carrying out the process described in the methodology. The figures correspond to A (upper left), D (upper right), N (bottom left) and G (bottom right).
 
 <p align="center">
-<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_Andres_HBCOM.png">
-<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_Diego_HBCOM.png">
-<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_Nicolas_HBCOM.png">
-<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ROC_Space_for_German_HBCOM.png">
+<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/ROC_Andres_MACE.png">
+<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/ROC_Diego_MACE.png">
+<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/ROC_Nicolas_MACE.png">
+<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/ROC_German_MACE.png">
 </p>
 
 From the plots above, the optimal threshold metric was computed, and also the performance indicators associated to the classifier algorithm.
