@@ -1,3 +1,5 @@
+Two types of linear filters where considered in the project, *MACE filters* and *HBCOM filters*.
+
 ## MACE Filters
 
 Linear filters are computed by forming linear combinations of training images in frequency space. Although this sounds simple, the characteristics of the correlation output can be controlled by choosing the superposition coefficients so that a particular property is optimized. That is the particular case of linear filters like the MACE. The MACE Filter **minimizes the Average Correlation Energy** of the correlation output (hence the name). But also, this particular filter is designed so that the correlation output has a fixed peak size for the training images used. So, the MACE filter is a *constrained linear filter*.
