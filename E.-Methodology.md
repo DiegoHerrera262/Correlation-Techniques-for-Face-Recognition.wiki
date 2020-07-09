@@ -25,8 +25,8 @@ By nature, MACE filters tend to *whiten the image spectra* which not only highli
 Image registration was automated inside the routines used. However, the discrimination capabilities of the filter depend on the set of training images used, their number and the template image used to base the filter construction process. Therefore, several training sets of different sizes were used to build filters and only those that produce filters with the highest discrimination between true class and false class were assessed in ROC space. The quantitative criterion was the difference between the mean PSR value of the correlation plane over true class sets and false class sets.
 
 <p align="center">
-  <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/DemoTrainingBad.png">
-<img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/DemoTrainingGood.png">
+  <img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/DemoTrainingBad.png">
+<img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/DemoTrainingGood.png">
 </p>
 
 For the above mentioned filters, a classifier algorithm was associated. This algorithm simply thresholds the PSR value of the correlation output of a query image and makes a binary decision. By varying the threshold value, ROC plots were generated for filters associated to all subjects considered. Locating the threshold values that are nearest to the (0,1) corner in ROC space, the ideal parameters of the classifier were established. Furthermore, computation of confusion matrix is used to estimate the performance indicators of the biometric classification algorithms.
@@ -34,7 +34,7 @@ For the above mentioned filters, a classifier algorithm was associated. This alg
 ## Filter Performance According to Preprocessing Method
 
 <p align="center">
-  <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_HBCOM.png">
+  <img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_HBCOM.png">
 </p>
 
 
