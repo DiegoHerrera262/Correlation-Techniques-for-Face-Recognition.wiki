@@ -1,12 +1,8 @@
+For the project, 4 datasets corresponding to different subjects were acquired using conventional webcams, and an interface was developed to ease snapshot alignment. Additionally, illumination conditions were controlled by the use of common lamps, set up to achieve uniform illumination as closely as possible. A preprocessing protocol was established to reduce the noise in captured snapshots. Both data acquisition and preprocessing protocols proved quite important for obtaining high discrimination rates.
+
 ## Data acquisition
 
-In order to take suitable pictures, reduce undesirable noise and improve the performance of the filters, setting up illumination conditions is an important first step in data acquisition.  Ideally, the set up should include 4 light sources with proper screening (i.e. a white paper sheet) coming from crossed directions, two lateral, one above and one bellow the face of the subject. This last light source has demonstrated to improve significantly the quality of the acquired databases. An example of the ideal set up is shown below.
-
-<p align="center">
-  <img width="460" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/demoIllum.png">
-</p>
-
-Once the illumination setup is achieved, the next step consists in take snapshots of the subject with a good format (PNG format is used in order to avoid several information losses) and store them in a suitable database. For this purpose, it is necessary to establish a stable connection to a built-in webcam or, if not possible, to a external one like those included in smartphones, through  apps like **EpocCam** or **DroidCam**, and to set up a proper resolution (in this case, for internal consistency, a 1280x720 resolution is recommended).
+In order to take suitable pictures, reduce undesirable noise and improve the performance of the filters, setting up illumination conditions is an important first step in data acquisition.  Ideally, the set up should include 4 light sources with proper screening (i.e. a white paper sheet) coming from crossed directions, two lateral, one above and one bellow the face of the subject. This last light source has demonstrated to improve significantly the quality of the acquired databases. Once the illumination setup is achieved, the next step consists in take snapshots of the subject with a good format (PNG format is used in order to avoid several information losses) and store them in a suitable database. For this purpose, it is necessary to establish a stable connection to a built-in webcam or, if not possible, to a external one like those included in smartphones, through  apps like **EpocCam** or **DroidCam**, and to set up a proper resolution (in this case, for internal consistency, a 1280x720 resolution is recommended).
 
 The snapshots are taken through a program which displays a preview image of the webcam on which a rectangle, with suitable previously fixed parameters, and a target within it, is placed. A demo of this preview is shown below.
 
