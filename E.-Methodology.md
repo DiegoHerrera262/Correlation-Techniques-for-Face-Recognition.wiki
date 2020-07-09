@@ -34,10 +34,10 @@ For the above mentioned filters, a classifier algorithm was associated. This alg
 ## Filter Performance According to Preprocessing Method
 
 <p align="center">
-  <img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_HBCOM.png">
+  <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_HBCOM.png">
 </p>
 
 
 <p align="center">
-  <img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_MACE.png">
+  <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_MACE.png">
 </p>
