@@ -2,8 +2,7 @@ As mentioned before, the basics behind the optical correlation techniques studie
 
 ## Joint Transform Correlator
 
-First introduced by Weaver and Goodman around 1966 [3], where they set the basis
-and conditions for implementing optical methods to obtain, and display on a plane, the correlation between a target image and a reference sample (Stracted from a stablish database). Later on, the JTC architecture was improved and obtimized by means of the "4f" setup and the binarization of the spectrum by making use of a SLM modulator, which can be enhaced even more by intruducing a non-linearity in the furier plane, which is located in the middle of the two lenses at their focal planes.[1]
+First introduced by Weaver and Goodman around 1966[3], where they set the basis and conditions for implementing optical methods to obtain, and display on a plane, the correlation between a target image and a reference sample (Stracted from a stablish database). Later on, the JTC architecture was improved and obtimized by means of the "4f" setup and the binarization of the spectrum by making use of a SLM modulator, which can be enhaced even more by intruducing a non-linearity in the Fourier plane, which is located in the middle of the two lenses at their focal planes.[1]
 
 The main characteristic of the JTC set up is that both the target and the reference image are located at certain distance from each other on the input plane, thus, the correlation function shows three main peaks representing the self-correlation of each sample for the central one and the cross-correlation for the outer peaks. Therefore, the montage and  diagram of how the correlator works, is shown below (taken from *Afalou et. al*).
 
