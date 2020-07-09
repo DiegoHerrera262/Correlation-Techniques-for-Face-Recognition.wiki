@@ -22,7 +22,7 @@ By nature, MACE filters tend to *whiten the image spectra* which not only highli
 
 ## Filter Construction and Training
 
-Image registration was automated inside the routines used. However, the discrimination capabilities of the filter depend on the set of training images used, their number and the template image used to base the filter construction process. Therefore, several training sets of different sizes were used to build filters and only those that produce filters with the highest discrimination between true class and false class were assessed in ROC space. The quantitative criterion was the difference between the mean PSR value of the correlation plane over true class sets and false class sets.
+Image registration was automated inside the routines used. However, the discrimination capabilities of the filter depend on the set of training images used, their number and the template image used to base the filter construction process. This is illustrated in the figure bellow. Therefore, several training sets of different sizes were used to build filters and only those that produce filters with the highest discrimination between true class and false class were assessed in ROC space. The quantitative criterion was the difference between the mean PSR value of the correlation plane over true class sets and false class sets.
 
 <p align="center">
   <img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/DemoTrainingBad.png">
