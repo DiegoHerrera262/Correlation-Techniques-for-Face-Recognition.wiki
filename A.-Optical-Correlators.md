@@ -27,4 +27,6 @@ Perhaps the most important characteristic of the VLC architecture is the usage o
 
 As was mentioned before, the correlation filters play a huge role when it comes to the VLC architecture, therefore is necessary to construct an appropiate filter to obtain the most favourable result possible.
 
-Now, the main goal of this project was to desing a computational algorithm capable of performing an accurate facial verification process based on a purely optical fashion represented by the computational simulation of a Vander Lugt correlator as well as the inclusion of three different types of filters (MACE, MINACE and BCOM). Thus, once a certain filter is built, its implementation on the VLC correlator is really straightforward.
+Now, the main goal of this project was to desing a computational algorithm capable of performing an accurate facial verification process based on a purely optical fashion represented by the computational simulation of a Vander Lugt correlator as well as the inclusion of two types of linear filters (MACE and BCOM). Thus, once a certain filter is built, its implementation on the VLC correlator is really straightforward.
+
+The information concerning to the filters construction and implementation is well described on the subsequent section [Linear Filters](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/wiki/B.-Linear-Filters)
