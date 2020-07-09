@@ -2,19 +2,11 @@ For the project, 4 datasets corresponding to different subjects were acquired us
 
 ## Data acquisition
 
-The application is concerned with variations of facial expression when the face plane is fixed and parallel to the camera. Furthermore, a special target was used to center the images in the datasets right from acquisition stage. This highly improves the performance of the recognition filters. The set up for data acquisition included 4 light sources with proper screening (i.e. a white paper sheet) coming from opposite directions, two lateral, one above and one bellow the face of the subject. This last light source improved significantly the quality of the acquired databases. For the project, 199 snapshots were captured per subject, and stored in PNG format.
-
-Once the illumination setup is achieved, the next step consists in take snapshots of the subject with a good format (PNG format is used in order to avoid several information losses) and store them in a suitable database. For this purpose, it is necessary to establish a stable connection to a built-in webcam or, if not possible, to a external one like those included in smartphones, through  apps like **EpocCam** or **DroidCam**, and to set up a proper resolution (in this case, for internal consistency, a 1280x720 resolution is recommended).
-
-The snapshots are taken through a program which displays a preview image of the webcam on which a rectangle, with suitable previously fixed parameters, and a target within it, is placed. A demo of this preview is shown below.
+The application is concerned with variations of facial expression when the face plane is fixed and parallel to the camera. Furthermore, a special target was used to center the images in the datasets right from acquisition stage and facilitate separation of the actual region of interest (i.e. the face of the subject) from the background. This highly improves the performance of the recognition filters. The set up for data acquisition included 4 light sources with proper screening (i.e. a white paper sheet) coming from opposite directions: two lateral, one above and one bellow the face of the subject. The former light source improved significantly the quality of the acquired databases. For the project, 199 snapshots were captured per subject, and stored in PNG format. For more details see on the data acquisition protocol see the [webpage of the repo](https://diegoherrera262.github.io/Correlation-Techniques-for-Face-Recognition/). A sample demo of the set up is included for illustrating the protocol.
 
 <p align="center">
   <img width="460" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/demoInter.png">
 </p>
-
-The target is included for positioning reasons. The data adquisition protocol demands to center properly the images by locating the nose on the center of the target. Also, to esure that the eyebrows and upper part of the chin are located at the upper limits of the box. Additionally, to locate the lateral borders of the face in the corresponding sides of the box. Then, through some arguments and user commands, the program takes care of taking the sanpshots and save them into a properly designated database. It must be highlighted that the users should vary their gestures in the snapshots in order to ensure a diverse and more complete database.
-
-
 
 ## Preprocessing Protocol
 
