@@ -39,5 +39,5 @@ For the above mentioned filters, a classifier algorithm was associated. This alg
 
 
 <p align="center">
-  <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_MACE.png">
+  <img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_MACE.png">
 </p>
