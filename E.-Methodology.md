@@ -24,8 +24,17 @@ Now that the data acquisition is automated and optimized, one shall continue to 
 
 ### Image Preprocessing Toolbox
 
-  * rgb2gray():
-  * imadjust()
+  * rgb2gray(): <br>
+    As is already known, colored images are stored as a `M x N x 3` matrix, it is more favorable to build an algorithm in for a two dimensional problem. This function converts and image from RBG to a grayscale by applying a weighted average over all red, green and blue components, reducing the image to a `M x N x 1` matrix. Here below one can find an equivalent representation for rob to grayscale conversion for a single pixel.<br>
+
+``` 
+GS = 0.2989 * R + 0.5870 * G + 0.1140 * B;
+```
+
+    where `GS` stands for grayscale , `R` for red, `G` for green and `B` for blue values. 
+
+  * imadjust(): <br>
+    
   * adapthisteq()
   * im2bw()
   * bwlabel()
