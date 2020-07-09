@@ -18,10 +18,16 @@ GS = 0.2989 * R + 0.5870 * G + 0.1140 * B;
 
 ### Wiener Filter
 
-By nature, MACE filters tend to *whiten the image spectra* which not only highlights biometric features, but also increases the noise level in the correlation plane. Hence, this type of filters is very sensitive to noise in the captured images. Since the imaging devices used were conventional webcams, the presence of random noise was inevitable. To correct that, a Wiener filter was used in the preprocessing stage. This filter is very effective in noise reduction and does not affect contrast dramatically. The application of denoising before filter construction is improves noticeably the MACE performance. A sample of the influence of the Wiener filter is presented bellow.
+By nature, MACE filters tend to *whiten the image spectra* which not only highlights biometric features, but also increases the noise level in the correlation plane. Hence, this type of filters is very sensitive to noise in the captured images. Since the imaging devices used were conventional webcams, the presence of random noise was inevitable. To correct that, a Wiener filter was used in the preprocessing stage. This filter is very effective in noise reduction and does not affect contrast dramatically. The application of denoising before filter construction is improves noticeably the MACE performance. A sample of the influence of the Wiener filter is presented bellow. The correlation plane is less noisy and the peak has a smaller dispersion.
 
 <p align="center">
   <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_MACE.png">
+</p>
+
+For the particular case of HBCOM filter it is observed that *binarization* can reduce the noise in the correlation plane, and increase peak intensity. A sample is shown bellow. However, that preprocessing is not included in the protocol because over the considered datasets it is not clear whether it can improve the discrimination power.
+
+<p align="center">
+  <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_HBCOM.png">
 </p>
 
 ## Filter Construction and Training
@@ -34,9 +40,3 @@ Image registration was automated inside the routines used. However, the discrimi
 </p>
 
 For the above mentioned filters, a classifier algorithm was associated. This algorithm simply thresholds the PSR value of the correlation output of a query image and makes a binary decision. By varying the threshold value, ROC plots were generated for filters associated to all subjects considered. Locating the threshold values that are nearest to the (0,1) corner in ROC space, the ideal parameters of the classifier were established. Furthermore, computation of confusion matrix is used to estimate the performance indicators of the biometric classification algorithms.
-
-## Filter Performance According to Preprocessing Method
-
-<p align="center">
-  <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_HBCOM.png">
-</p>
