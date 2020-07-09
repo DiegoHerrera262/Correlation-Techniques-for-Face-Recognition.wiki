@@ -18,7 +18,11 @@ GS = 0.2989 * R + 0.5870 * G + 0.1140 * B;
 
 ### Wiener Filter
 
-By nature, MACE filters tend to *whiten the image spectra* which not only highlights biometric features, but also increases the noise level in the correlation plane. Hence, this type of filters is very sensitive to noise in the captured images. Since the imaging devices used were conventional webcams, the presence of random noise was inevitable. To correct that, a Wiener filter was used in the preprocessing stage. This filter is very effective in noise reduction and does not affect contrast dramatically. The application of denoising before filter construction is improves noticeably the MACE performance.
+By nature, MACE filters tend to *whiten the image spectra* which not only highlights biometric features, but also increases the noise level in the correlation plane. Hence, this type of filters is very sensitive to noise in the captured images. Since the imaging devices used were conventional webcams, the presence of random noise was inevitable. To correct that, a Wiener filter was used in the preprocessing stage. This filter is very effective in noise reduction and does not affect contrast dramatically. The application of denoising before filter construction is improves noticeably the MACE performance. A sample of the influence of the Wiener filter is presented bellow.
+
+<p align="center">
+  <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_MACE.png">
+</p>
 
 ## Filter Construction and Training
 
@@ -35,9 +39,4 @@ For the above mentioned filters, a classifier algorithm was associated. This alg
 
 <p align="center">
   <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_HBCOM.png">
-</p>
-
-
-<p align="center">
-  <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Compare_MACE.png">
 </p>
