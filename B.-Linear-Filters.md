@@ -87,11 +87,12 @@ Now, when constructing the HCOM filter by means of the PCE criteria is important
 
 1. Compute individually all the Fourier transforms of the training set images, that is, calculate  R<sub>i</sub> for all values of i and also calculate the spectrum  T for a suitable filter image, which for this specific process is going to be treated as a test image.
 2. Perform the product conj(T)*R<sub>i</sub> for all values of i and calculate the inverse Fourier transform in each case. This would be defined as a *Partial correlation* or PC, since it represents the correlation between the  tartget and a single reference. Therefore, if there are N samples on the training set, one gets virtually N different *Partial Correlation Planes*.
-3. Now, define a <b>total<\b> correlation plane as the inverse transform of the convolution between the target image and a spectrum compose of all the training samples. Thus, this plane is represented as:
+3. Now, define a **total** correlation plane as the inverse transform of the convolution between the target image and a spectrum compose of all the training samples. Thus, this plane is represented as:
 <p align="center">
 C= FT<sup>-1</sup>{conj(T)*&Sigma;<sub>i</sub> R<sub>i</sub>}
 </p>
 Note that C represents the total correlation plane for a case in which  the convolution is computed between the test sample and a linear combination of the training images but with unit valued weights. 
+
 
 4. Now, since each partial correlation gives a different peak, a PCE value for each of them can be defined as the energy of the respective peak, normalized to the enegy of the plane C defined avobe:
 <p align="center">
@@ -100,10 +101,11 @@ PCE<sub>i</sub>=E_peak<sub>i</sub>/E<sub>C</sub>
 Where E_peak<sub>i</sub> represents the peak energy on the i-th partial correlation and E<sub>C</sub> is the energy of the total correlation plane described before. The respective energies are calculated as:
 
 <p align="center">
-E_peak<sub>i</sub>=|max(PC<sub>i<\sub>)|<sup>2<\sup>              E<sub>C</sub>=&Sigma;<sub>nm</sub>|c(n,m)|<sup>2<\sup>
+E_peak<sub>i</sub>=|max(PC<sub>i</sub>)|<sup>2</sup>            
+  E<sub>C</sub>=&Sigma;<sub>nm</sub>|c(n,m)|<sup>2</sup>
 </p>
 
-Where max(PC<sub>i<\sub>) represents the peak of the i-th partial correlation and c(n,m) is the value asign to the point n,m on the plane C and correspondingly |c(n,m)|<sup>2<\sup> is the energy of the point in question.
+Where max(PC<sub>i</sub>) represents the peak of the i-th partial correlation and c(n,m) is the value asign to the point n,m on the plane C and correspondingly |c(n,m)|<sup>2</sup> is the energy of the point in question.
 
 5. Finally the weights are found as a<sub>i</sub>=[PCE<sub>i</sub>]<sup>-b</sup> . where b is is a constant value between 0.5 and 1.5. For this project the chosen value was b=0.8.
 
