@@ -32,7 +32,7 @@ For the particular case of HBCOM filter it is observed that *binarization* can r
 
 ## Logarithmic Normalization
 
-This preprocessing whitens the image plane and is a standard preprocessing techniques in most non-segmentation applications. Its implementation in MATLAB is straightforward:
+This preprocessing whitens the image plane and is a standard preprocessing technique used in most non-segmentation applications. Its implementation in MATLAB is straightforward:
 
 ```Matlab
 I = log(double(I) + 1);
