@@ -97,25 +97,25 @@ Note that C
 
 4. Now, since each partial correlation gives a different peak, a PCE value for each of them can be defined as the energy of the respective peak, normalized to the enegy of the plane C defined avobe:
 <p align="center">
-PCE<b><sub>i</sub></b>=E_peak<sub>i</sub>/E<sub>C</sub>
+PCE<b><sub>i</sub></b>=E_peak<b><sub>i</sub></b>/E<sub>C</sub>
 </p>
-Where E_peak<sub>i</sub> represents the peak energy on the i-th partial correlation and E<sub>C</sub> is the energy of the total correlation plane described before. The respective energies are calculated as:
+Where E_peak<b><sub>i</sub></b> represents the peak energy on the i-th partial correlation and E<sub>C</sub> is the energy of the total correlation plane described before. The respective energies are calculated as:
 
 <p align="center">
-E_peak<sub>i</sub>=|max(PC<sub>i</sub>)|<sup>2</sup>            
+E_peak<b><sub>i</sub></b>=|max(PC<b><sub>i</sub></b>)|<sup>2</sup>            
  ;                                            E<sub>C</sub>=&Sigma;<sub>nm</sub>|c(n,m)|<sup>2</sup>
 </p>
 
-Where max(PC<sub>i</sub>) represents the peak of the i-th partial correlation and c(n,m) is the value asign to the point n,m on the plane C and correspondingly |c(n,m)|<sup>2</sup> is the energy of the point in question.
+Where max(PC<b><sub>i</sub></b>) represents the peak of the i-th partial correlation and c(n,m) is the value asign to the point n,m on the plane C and correspondingly |c(n,m)|<sup>2</sup> is the energy of the point in question.
 
-5. Finally the weights are found as a<sub>i</sub>=[PCE<sub>i</sub>]<sup>-b</sup> . where b is is a constant value between 0.5 and 1.5. For this project the chosen value was b=0.8.
+5. Finally the weights are found as a<b><sub>i</sub></b>=[PCE<b><sub>i</sub></b>]<sup>-b</sup> . where b is is a constant value between 0.5 and 1.5. For this project the chosen value was b=0.8.
 
-Therefore, the HCOM filter is constructed by means of a sample of training images and a filter image which is treated as a target in order to find the optimal values for the linear combination coefficients. Thus, the filter is finally design and store for the respected subject in which it was made, this means that each individual has their own filter, built following the previous steps.
+Therefore, the HCOM filter is constructed by means of a sample of training images and a filter image which is treated as a target in order to find the optimal values for the linear combination coefficients. Thus, the filter is finally design and store for the respective subject under which it was made, this means that each individual is assigned their own filter, built following the previous steps.
 
 ## HBCOM filters
-A binarized composite filter can also be design and is defined as follows [2]:
+A binarized composite filter can also be designed and is defined as follows [2]:
 <p align="center">
-H<sub>BCOM</sub>= sgn[Re{&Sigma;<sub>i</sub> a<sub>i</sub> R<sub>i</sub>}]
+H<sub>BCOM</sub>= sgn[Re{&Sigma;<b><sub>i</sub></b> a<b><sub>i</sub></b> R<b><sub>i</sub></b>}]
 </p>
 Where Re{x} represents the real part of x and sgn is the sign function which is defined as
 <p align="center">
@@ -124,8 +124,31 @@ sgn(x)= 1 if x>0; 0 if x=0; -1 if x<0.
 The method used to calculate the weights remains the same and the process to design the filter by computational methods is described in the next section
 
 ### Computation algorithm
-Before designing the HBCOM filter, is worth mentioning that in order to get its best performance,  the images must go through a pre-processing stage, where the entire set of samples (which includes the training set and the test images) must follow certain specified steps for their adquisition and refinement.
-The filter is constructed in MATLAB,  by means of the following algorithm
+Before designing the HBCOM filter, is worth mentioning that in order to get its best performance,  the images must go through a pre-processing stage, where the entire set of samples (which includes the training set and the filter image) must follow certain specified steps for their adquisition and refinement.
+The filter is constructed in MATLAB,  by means of the following algorithm:
+
+1. Choose the *filter image* from database:
+```Matlab
+
+    %% Read Reference Image
+    % The system path of the image is generated using directory object
+    
+    refimagpath = [base '/*sample' num2str(refimag) '.png'];
+    RefImagLoc = dir(refimagpath);
+    fullname = [curr_loc dataFolder '/' RefImagLoc.name];
+    sample = imread(fullname);       
+```
+
+2. Calculate the test image FT and initialize other variables
+
+```Matlab
+%% Define variables for filter computation
+    fftsamp = fft2(sample);             % Template for coeff optimization
+    filter = zeros(size(fftsamp));       % Filter
+    totalxcorr = zeros(size(fftsamp));
+    
+```
+3. Select size of training set and perform process to find weights
 
 ```Matlab
 for j = 1:subspace_size
@@ -151,12 +174,13 @@ for j = 1:subspace_size
         % Binarize + real
         filter = sign(real(1.0/etot^(-0.8) * filter));
  ```
-The filter is calculated and store for future implimentations using a specific test image and a random number of training samples. Howevewr it is important to chose properly this image in which the filter bases its construction on, for more details about the HBCOM filter construction, the reader is reffered to the function [HBCOM_Filter.m](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Routines/FilterSynth/HBCOM_Filter.m)
+As was mentioned before, the filter is calculated and store for future implimentations using a specific *filter image* and a chosen number of training samples. Howevewr, it is important to pick out properly the image in which the filter bases its construction on, for more details about the HBCOM filter construction, the reader is reffered to the function [HBCOM_Filter.m](https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/Routines/FilterSynth/HBCOM_Filter.m).
 
 ### Expected Performance
+ Once the filter is completed and ready to use, it is expected to be capable of accurately verifying a test sample belonging to the subject's database but ofcourse, different from the training set and the filter image. Moreover, the quality of the filter performance is also determined by its discrimination capacity, that is, whether or not the filter can distinguish a false input sample. Hence, a good behaviour of the HBCOM filter should give results as the one exhibit bellow.
 
 <p align="center">
 <img width="500" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/WorkLogResults-Luis/Final_preprocessing.png">
 </p>
 
-Based on the image shown above, is clear that the HBCOM filters is able to propperly discriminate between a false sample and a real one, additionally, the correlation plane for the true class gives a truly sharp and bright peak with almost no noise, which is a sign of reliability on its performance.
+Based on the image shown above, is clear that the HBCOM filters are able to propperly discriminate between a false sample and a real one, additionally, the correlation plane for the true class gives a truly sharp and bright peak with almost no noise, which is a sign of reliability on its performance.
