@@ -53,9 +53,9 @@ From the plots above, the optimal threshold metric was computed, and also the pe
 
 |Subject|Threshold|TPR|FPR|FNR|TPR|
 |:-----:|:-------:|:-:|:-:|:-:|:-:|
-|A|8.1815|0.9899|0.4503|0.0101|0.5497|
-|D|8.5902|1.000|0.000|0.000|1.000|
-|N|6.1542|0.8241|0.2211|0.1759|0.7789|
-|G|7.7166|1.000|0.000|0.000|1.000|
+|A|8.1815|1.000|0.000|0.0000|1.0000|
+|D|8.5902|1.000|0.000|0.000|1.0000|
+|N|6.1542|0.7538|0.2774|0.2462|0.7226|
+|G|7.7166|0.9648|0.0191|0.0352|0.9809|
 
 Now, based on these results, is clear that both filters show an acceptable discrimination since the false positive rate is significantly small in most cases and correspondingly, true positive rate values are all above 80%, which is the ideal range of accuracy set out as the ultimate goal. Furthermore, the HBCOM filter designed for this work exhibits a remarkable behaviour on account of the fact that its results are largely ideal as it is portraied  on the indicators. Consequently, the HBCOM filter is presented as the utmost result of the project in terms of reliability and efficiency. 
