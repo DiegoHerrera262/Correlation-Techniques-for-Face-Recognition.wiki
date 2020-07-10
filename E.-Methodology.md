@@ -42,10 +42,10 @@ I = mat2num(I);
 A demonstration of the influence of the preprocessing in the discrimination capabilities of the correlation filters is shown bellow.
 
 <p align="center">
-  <img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/RGB2GRAY_AlejoVsLeo.png">
-<img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Log_AlejoVsLeo.png">
-<img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Wien_AlejoVsLeo.png">
-<img width="480" height="400" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/WienPlusLog_AlejoVsLeo.png">
+  <img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/RGB2GRAY_AlejoVsLeo.png">
+<img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Log_AlejoVsLeo.png">
+<img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/Wien_AlejoVsLeo.png">
+<img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/WienPlusLog_AlejoVsLeo.png">
 </p>
 
 ## Filter Construction and Training
