@@ -39,7 +39,7 @@ I = log(double(I) + 1);
 I = mat2num(I);
 ```
 
-A demonstration of the influence of the preprocessing in the discrimination capabilities of the correlation filters is shown bellow.
+A demonstration of the influence of the preprocessing in the discrimination capabilities of the correlation filters is shown bellow. The images show the comparative PSR distributions over true-class and false-class datasets for a filter devised using 2 samples from a database. In the upper corner left, only RGB conversion. In the upper right corner, RGB conversion and Log filter. In the bottom left corner, only RGB conversion and Wiener filter. In the bottom right, the three techniques. A comparison of the mean PSR metrics of the sets shows that the three procedures combined produce the highest discrimination.
 
 <p align="center">
   <img width="360" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/RGB2GRAY_AlejoVsLeo.png">
