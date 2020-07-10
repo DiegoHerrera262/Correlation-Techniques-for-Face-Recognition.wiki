@@ -77,7 +77,7 @@ The composite filter, represented by H<sub>COM</sub> is also based on a linear c
 ### Mathematical definition
 The way this filter can be constructed is by a simple standard linear combination:
 <p align="center">
-H<sub>COM</sub>= &Sigma;<sub>i</sub> a<sub>i</sub> R<sub>i</sub>
+H<sub>COM</sub>= &Sigma;<sub><b>i</b></sub> a<sub>i</sub> R<sub>i</sub>
 </p>
 Where the weights a<sub>i</sub> are specifically chosen to optimize some cost function which depends on the desire application, whereas the term R<sub>i</sub> represents the Fourier spectrum of the i-th training image used to construct the filter [1].
 
@@ -91,18 +91,19 @@ Now, when constructing the HCOM filter by means of the PCE criteria is important
 <p align="center">
 C= FT<sup>-1</sup>{conj(T)*&Sigma;<sub>i</sub> R<sub>i</sub>}
 </p>
-Note that C represents the total correlation plane for a case in which  the convolution is computed between the test sample and a linear combination of the training images but with unit valued weights. 
+Note that C
+ represents the total correlation plane for a case in which  the convolution is computed between the test sample and a linear combination of the training images but with unit valued weights. 
 
 
 4. Now, since each partial correlation gives a different peak, a PCE value for each of them can be defined as the energy of the respective peak, normalized to the enegy of the plane C defined avobe:
 <p align="center">
-PCE<sub>i</sub>=E_peak<sub>i</sub>/E<sub>C</sub>
+PCE<b><sub>i</sub></b>=E_peak<sub>i</sub>/E<sub>C</sub>
 </p>
 Where E_peak<sub>i</sub> represents the peak energy on the i-th partial correlation and E<sub>C</sub> is the energy of the total correlation plane described before. The respective energies are calculated as:
 
 <p align="center">
 E_peak<sub>i</sub>=|max(PC<sub>i</sub>)|<sup>2</sup>            
-  E<sub>C</sub>=&Sigma;<sub>nm</sub>|c(n,m)|<sup>2</sup>
+ ;                                            E<sub>C</sub>=&Sigma;<sub>nm</sub>|c(n,m)|<sup>2</sup>
 </p>
 
 Where max(PC<sub>i</sub>) represents the peak of the i-th partial correlation and c(n,m) is the value asign to the point n,m on the plane C and correspondingly |c(n,m)|<sup>2</sup> is the energy of the point in question.
