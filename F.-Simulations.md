@@ -11,7 +11,7 @@ The simulations for this filter were carried out using the corresponding protoco
 |G|102|2|
 |N|39|2|
 
-The following ROC curves were obtained carrying out the process described in the methodology. The figures correspond to A (upper left), D (upper right), N (bottom left) and G (bottom right).
+The following ROC curves were obtained carrying out the process described in the methodology. The figures correspond to A (upper left), D (upper right), G (bottom left) and N (bottom right).
 
 <p align="center">
 <img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ideal_MACE_ROC_Andres.png">
@@ -40,7 +40,7 @@ The simulations for this filter were carried out using the corresponding protoco
 |N|165|4|
 |G|40|4|
 
-The following ROC curves were obtained carrying out the process described in the methodology. The figures correspond to A (upper left), D (upper right), N (bottom left) and G (bottom right).
+The following ROC curves were obtained carrying out the process described in the methodology. The figures correspond to A (upper left), D (upper right), G (bottom left) and N (bottom right).
 
 <p align="center">
 <img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ideal_HBCOM_ROC_Andres.png">
