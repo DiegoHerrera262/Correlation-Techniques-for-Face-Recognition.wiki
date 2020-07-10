@@ -1,4 +1,4 @@
-For demonstrating the capabilities of linear correlation filters for facial recognition, the captured datasets where used to develop a classifier based on facial features using MACE and HBCOM filters. By ROC analysis, the optimal threshold values for the classifiers where computed and the corresponding performance indicators where calculated. The results are presented bellow.
+In order to illustrate the capabilities of linear correlation filters for facial recognition, the captured datasets where used to develop a classifier based on facial features using MACE and HBCOM filters. By ROC analysis, the optimal threshold values for the classifiers where computed and the corresponding performance indicators where calculated. The results are presented bellow.
 
 ## MACE
 
@@ -6,18 +6,18 @@ The simulations for this filter were carried out using the corresponding protoco
 
 |Subject|Ref. Imag.|Num. Images|
 |:-----:|:-------:|:----------:|
-|A|46|2|
-|D|1|2|
-|N|165|2|
-|G|40|2|
+|A|2|2|
+|D|12|2|
+|G|102|2|
+|N|39|2|
 
 The following ROC curves were obtained carrying out the process described in the methodology. The figures correspond to A (upper left), D (upper right), N (bottom left) and G (bottom right).
 
 <p align="center">
-<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/ROC_Andres_MACE.png">
-<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/ROC_Diego_MACE.png">
-<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/ROC_Nicolas_MACE.png">
-<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/README/ROC_German_MACE.png">
+<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ideal_MACE_ROC_Andres.png">
+<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ideal_MACE_ROC_Diego.png">
+<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ideal_MACE_ROC_German.png">
+<img width="400" height="300" src="https://github.com/DiegoHerrera262/Correlation-Techniques-for-Face-Recognition/blob/master/ProjLog/Results/Images_for_wiki/ideal_MACE_ROC_Nicolas.png">
 </p>
 
 From the plots above, the optimal threshold metric was computed, and also the performance indicators associated to the classifier algorithm.
