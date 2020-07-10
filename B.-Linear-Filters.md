@@ -1,4 +1,4 @@
-Two types of linear filters where considered in the project, *MACE filters* and *HBCOM filters*.
+Two types of linear filters were considered on the project, namely the *MACE filters* and the *HBCOM filters*.
 
 ## MACE Filters
 
@@ -72,30 +72,42 @@ For a more refined construction of the filter some sort of **registration** of t
 </p>
 
 ## HCOM Filters
-The composite filter, represented by H<sub>COM</sub> is also based on a linear combination involving a subset of the reference set of images (known as the *Training set*) since it allows to merge several versions of those type of images and it also can be useful to solve sensitivity issues thanks to rotations or scaling operations [1].
+The composite filter, represented by H<sub>COM</sub> is also based on a linear combination involving a subset from the subject's image database, such subset is known as the *Training set* or the *Reference set*. This type of linear filter is well consider for the intended application since it allows to merge several versions of reference images and it also can be useful to solve sensitivity issues thanks to rotations or scaling operations [1].
+
 ### Mathematical definition
 The way this filter can be constructed is by a simple standard linear combination:
 <p align="center">
 H<sub>COM</sub>= &Sigma;<sub>i</sub> a<sub>i</sub> R<sub>i</sub>
 </p>
-Where the weights a<sub>i</sub> are specifically chosen to optimize some cost function which depends on the desire application, whereas the term R<sub>i</sub> represents the Fourier spectrum of the ith training image used to construct the filter [1].
+Where the weights a<sub>i</sub> are specifically chosen to optimize some cost function which depends on the desire application, whereas the term R<sub>i</sub> represents the Fourier spectrum of the i-th training image used to construct the filter [1].
 
-As was mentioned before, the propper election of the linear combination coefficients is a crucial step to enhance the filter behaviour, ensuring its correct performance. Thus, one of these selection criteria is based on the Peak-to-Correlation Energy value or PCE, which is defined as the energy of the peak on the plane, normalized to the total energy on the plane.
+As was mentioned before, the propper election of the linear combination coefficients is a crucial step to enhance the filter behaviour, ensuring its correct performance. Thus, one of these selection criteria is based on the Peak-to-Correlation Energy value or PCE, which is defined as the energy of the peak on the plane, normalized to the total energy of the plane. 
 
-Based on the study done by de la Tocnaye, Quémener and Pétillot [2], the process to select the constants is done as follows:
-1. Compute all the Fourier transforms of the training set images, that is, calculate  R<sub>i</sub> for all values of i and also calculate the spectrum  T for a chosen test image.
-2. Perform the product T*R<sub>i</sub> for all values of i and calculate its inverse Fourier transform. This would be defined as a *Partial correlation* or PC, since it represents the correlation between the  tartget and a single reference with  the absence of a filter. Therefore, if there are N samples on the training set, one gets virtually N different *Partial Correlation Planes*.
-3. Now, define a total correlation plane as :
+Now, when constructing the HCOM filter by means of the PCE criteria is important to remark that apart from the reference set used on the linear combination, one must select another image from the database called *Filter image* whose purpose consists on serve as the sample from which the linear combination coefficients are to be found.  Hence, based on the study done by de la Tocnaye, Quémener and Pétillot [2], some minor changes were carried out so the process to select the weights is done as follows:
+
+1. Compute individually all the Fourier transforms of the training set images, that is, calculate  R<sub>i</sub> for all values of i and also calculate the spectrum  T for a suitable filter image, which for this specific process is going to be treated as a test image.
+2. Perform the product conj(T)*R<sub>i</sub> for all values of i and calculate the inverse Fourier transform in each case. This would be defined as a *Partial correlation* or PC, since it represents the correlation between the  tartget and a single reference. Therefore, if there are N samples on the training set, one gets virtually N different *Partial Correlation Planes*.
+3. Now, define a <b>total<\b> correlation plane as the inverse transform of the convolution between the target image and a spectrum compose of all the training samples. Thus, this plane is represented as:
 <p align="center">
-C= FT<sup>-1</sup>{T*&Sigma;<sub>i</sub> R<sub>i</sub>}
+C= FT<sup>-1</sup>{conj(T)*&Sigma;<sub>i</sub> R<sub>i</sub>}
 </p>
-4. Now, since each partial correlation gives a different peak, a PCE value for each of them can be defined as:
-<p align="center">
-PCE<sub>i</sub>=E<sub>i</sub>/E<sub>C</sub>
-</p>
-Where E<sub>i</sub> represents the energy of the peak on the ith partial correlation and E<sub>C</sub> is the energy of the total correlation plane defined above.
+Note that C represents the total correlation plane for a case in which  the convolution is computed between the test sample and a linear combination of the training images but with unit valued weights. 
 
-5. Finally the weights are found as a<sub>i</sub>=[PCE<sub>i</sub>]<sup>-b</sup> . where b is is a constant value between 0.5 and 1.5
+4. Now, since each partial correlation gives a different peak, a PCE value for each of them can be defined as the energy of the respective peak, normalized to the enegy of the plane C defined avobe:
+<p align="center">
+PCE<sub>i</sub>=E_peak<sub>i</sub>/E<sub>C</sub>
+</p>
+Where E_peak<sub>i</sub> represents the peak energy on the i-th partial correlation and E<sub>C</sub> is the energy of the total correlation plane described before. The respective energies are calculated as:
+
+<p align="center">
+E_peak<sub>i</sub>=|max(PC<sub>i<\sub>)|<sup>2<\sup>              E<sub>C</sub>=&Sigma;<sub>nm</sub>|c(n,m)|<sup>2<\sup>
+</p>
+
+Where max(PC<sub>i<\sub>) represents the peak of the i-th partial correlation and c(n,m) is the value asign to the point n,m on the plane C and correspondingly |c(n,m)|<sup>2<\sup> is the energy of the point in question.
+
+5. Finally the weights are found as a<sub>i</sub>=[PCE<sub>i</sub>]<sup>-b</sup> . where b is is a constant value between 0.5 and 1.5. For this project the chosen value was b=0.8.
+
+Therefore, the HCOM filter is constructed by means of a sample of training images and a filter image which is treated as a target in order to find the optimal values for the linear combination coefficients. Thus, the filter is finally design and store for the respected subject in which it was made, this means that each individual has their own filter, built following the previous steps.
 
 ## HBCOM filters
 A binarized composite filter can also be design and is defined as follows [2]:
