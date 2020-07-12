@@ -22,7 +22,7 @@ The following ROC curves were obtained carrying out the process described in the
 
 From the plots above, the optimal threshold metric was computed, and also the performance indicators associated to the classifier algorithm.
 
-|Subject|Threshold|TPR|FPR|FNR|TPR|
+|Subject|Threshold|TPR|FPR|FNR|TNR|
 |:-----:|:-------:|:-:|:-:|:-:|:-:|
 |A|11.8633|0.8844|0.0854|0.1156|0.9146|
 |D|28.4959|0.9548|0.0241|0.0452|0.9759|
@@ -51,7 +51,7 @@ The following ROC curves were obtained carrying out the process described in the
 
 From the plots above, the optimal threshold metric was computed, and also the performance indicators associated to the classifier algorithm.
 
-|Subject|Threshold|TPR|FPR|FNR|TPR|
+|Subject|Threshold|TPR|FPR|FNR|TNR|
 |:-----:|:-------:|:-:|:-:|:-:|:-:|
 |A|8.1815|1.000|0.000|0.0000|1.0000|
 |D|8.5902|1.000|0.000|0.000|1.0000|
